@@ -9,7 +9,7 @@ import (
 
 	"github.com/spf13/afero"
 
-	"github.com/DNSGeek/filebrowser/v3/rules"
+	"github.com/DNSGeek/filebrowser/v4/rules"
 )
 
 type searchOptions struct {

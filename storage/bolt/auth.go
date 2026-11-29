@@ -3,9 +3,9 @@ package bolt
 import (
 	"github.com/asdine/storm/v3"
 
-	"github.com/DNSGeek/filebrowser/v3/auth"
-	fberrors "github.com/DNSGeek/filebrowser/v3/errors"
-	"github.com/DNSGeek/filebrowser/v3/settings"
+	"github.com/DNSGeek/filebrowser/v4/auth"
+	fberrors "github.com/DNSGeek/filebrowser/v4/errors"
+	"github.com/DNSGeek/filebrowser/v4/settings"
 )
 
 type authBackend struct {

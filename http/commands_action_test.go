@@ -11,10 +11,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/DNSGeek/filebrowser/v3/files"
-	"github.com/DNSGeek/filebrowser/v3/rules"
-	"github.com/DNSGeek/filebrowser/v3/settings"
-	"github.com/DNSGeek/filebrowser/v3/users"
+	"github.com/DNSGeek/filebrowser/v4/files"
+	"github.com/DNSGeek/filebrowser/v4/rules"
+	"github.com/DNSGeek/filebrowser/v4/settings"
+	"github.com/DNSGeek/filebrowser/v4/users"
 	"github.com/gorilla/websocket"
 	"github.com/spf13/afero"
 )

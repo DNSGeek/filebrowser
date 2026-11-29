@@ -7,8 +7,8 @@ import (
 	"os/exec"
 	"strings"
 
-	"github.com/DNSGeek/filebrowser/v3/settings"
-	"github.com/DNSGeek/filebrowser/v3/users"
+	"github.com/DNSGeek/filebrowser/v4/settings"
+	"github.com/DNSGeek/filebrowser/v4/users"
 )
 
 // Runner runs the hooks configured for file events.

@@ -3,9 +3,9 @@ package users
 import (
 	"path/filepath"
 
-	fberrors "github.com/DNSGeek/filebrowser/v3/errors"
-	"github.com/DNSGeek/filebrowser/v3/files"
-	"github.com/DNSGeek/filebrowser/v3/rules"
+	fberrors "github.com/DNSGeek/filebrowser/v4/errors"
+	"github.com/DNSGeek/filebrowser/v4/files"
+	"github.com/DNSGeek/filebrowser/v4/rules"
 	"github.com/spf13/afero"
 )
 

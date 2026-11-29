@@ -9,8 +9,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	libErrors "github.com/DNSGeek/filebrowser/v3/errors"
-	imgErrors "github.com/DNSGeek/filebrowser/v3/img"
+	libErrors "github.com/DNSGeek/filebrowser/v4/errors"
+	imgErrors "github.com/DNSGeek/filebrowser/v4/img"
 )
 
 // slashClean canonicalizes a virtual path to the absolute, "/"-separated,

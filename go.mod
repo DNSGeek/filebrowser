@@ -1,4 +1,4 @@
-module github.com/DNSGeek/filebrowser/v3
+module github.com/DNSGeek/filebrowser/v4
 
 go 1.27.3
 

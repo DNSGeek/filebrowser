@@ -1,8 +1,8 @@
 package settings
 
 import (
-	"github.com/DNSGeek/filebrowser/v3/files"
-	"github.com/DNSGeek/filebrowser/v3/users"
+	"github.com/DNSGeek/filebrowser/v4/files"
+	"github.com/DNSGeek/filebrowser/v4/users"
 )
 
 // UserDefaults is a type that holds the default values

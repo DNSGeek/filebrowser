@@ -6,8 +6,8 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/DNSGeek/filebrowser/v3/settings"
-	"github.com/DNSGeek/filebrowser/v3/users"
+	"github.com/DNSGeek/filebrowser/v4/settings"
+	"github.com/DNSGeek/filebrowser/v4/users"
 )
 
 // writeHookScript writes a POSIX shell script to a temp file and returns its

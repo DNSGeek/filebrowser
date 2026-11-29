@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	fberrors "github.com/DNSGeek/filebrowser/v3/errors"
-	"github.com/DNSGeek/filebrowser/v3/settings"
-	"github.com/DNSGeek/filebrowser/v3/users"
+	fberrors "github.com/DNSGeek/filebrowser/v4/errors"
+	"github.com/DNSGeek/filebrowser/v4/settings"
+	"github.com/DNSGeek/filebrowser/v4/users"
 )
 
 type mockUserStore struct {

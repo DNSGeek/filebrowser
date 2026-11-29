@@ -7,11 +7,11 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/DNSGeek/filebrowser/v3/diskcache"
-	"github.com/DNSGeek/filebrowser/v3/rules"
-	"github.com/DNSGeek/filebrowser/v3/settings"
-	"github.com/DNSGeek/filebrowser/v3/storage"
-	"github.com/DNSGeek/filebrowser/v3/users"
+	"github.com/DNSGeek/filebrowser/v4/diskcache"
+	"github.com/DNSGeek/filebrowser/v4/rules"
+	"github.com/DNSGeek/filebrowser/v4/settings"
+	"github.com/DNSGeek/filebrowser/v4/storage"
+	"github.com/DNSGeek/filebrowser/v4/users"
 )
 
 // denyRuleStorage builds a scoped storage whose global settings deny denyPath.

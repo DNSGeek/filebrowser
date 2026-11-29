@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DNSGeek/filebrowser/v3/files"
+	"github.com/DNSGeek/filebrowser/v4/files"
 	"github.com/spf13/afero"
 )
 

@@ -3,7 +3,7 @@ package main
 import (
 	"os"
 
-	"github.com/DNSGeek/filebrowser/v3/cmd"
+	"github.com/DNSGeek/filebrowser/v4/cmd"
 )
 
 func main() {

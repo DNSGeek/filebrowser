@@ -12,12 +12,12 @@ import (
 	"testing"
 
 	"github.com/asdine/storm/v3"
-	"github.com/DNSGeek/filebrowser/v3/files"
-	"github.com/DNSGeek/filebrowser/v3/settings"
-	"github.com/DNSGeek/filebrowser/v3/share"
-	"github.com/DNSGeek/filebrowser/v3/storage"
-	"github.com/DNSGeek/filebrowser/v3/storage/bolt"
-	"github.com/DNSGeek/filebrowser/v3/users"
+	"github.com/DNSGeek/filebrowser/v4/files"
+	"github.com/DNSGeek/filebrowser/v4/settings"
+	"github.com/DNSGeek/filebrowser/v4/share"
+	"github.com/DNSGeek/filebrowser/v4/storage"
+	"github.com/DNSGeek/filebrowser/v4/storage/bolt"
+	"github.com/DNSGeek/filebrowser/v4/users"
 	"github.com/spf13/afero"
 )
 

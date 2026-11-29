@@ -13,10 +13,10 @@ import (
 	"github.com/asdine/storm/v3"
 	"github.com/golang-jwt/jwt/v5"
 
-	"github.com/DNSGeek/filebrowser/v3/settings"
-	"github.com/DNSGeek/filebrowser/v3/share"
-	"github.com/DNSGeek/filebrowser/v3/storage/bolt"
-	"github.com/DNSGeek/filebrowser/v3/users"
+	"github.com/DNSGeek/filebrowser/v4/settings"
+	"github.com/DNSGeek/filebrowser/v4/share"
+	"github.com/DNSGeek/filebrowser/v4/storage/bolt"
+	"github.com/DNSGeek/filebrowser/v4/users"
 )
 
 func TestAdminShareGetsHandlerMatchesOwnerScope(t *testing.T) {

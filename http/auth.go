@@ -14,10 +14,10 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/golang-jwt/jwt/v5/request"
 
-	fbAuth "github.com/DNSGeek/filebrowser/v3/auth"
-	fberrors "github.com/DNSGeek/filebrowser/v3/errors"
-	"github.com/DNSGeek/filebrowser/v3/settings"
-	"github.com/DNSGeek/filebrowser/v3/users"
+	fbAuth "github.com/DNSGeek/filebrowser/v4/auth"
+	fberrors "github.com/DNSGeek/filebrowser/v4/errors"
+	"github.com/DNSGeek/filebrowser/v4/settings"
+	"github.com/DNSGeek/filebrowser/v4/users"
 )
 
 const (

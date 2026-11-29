@@ -4,7 +4,7 @@
 
 > [!NOTE]
 >
-> **This is a maintained fork of the unmaintained [`filebrowser/filebrowser`](https://github.com/filebrowser/filebrowser).** Version 3 changes the Go module path to `github.com/DNSGeek/filebrowser/v3` and receives security fixes.
+> **This is a maintained fork of the unmaintained [`filebrowser/filebrowser`](https://github.com/filebrowser/filebrowser).** Its Go module path is `github.com/DNSGeek/filebrowser/v4` (install with `go install github.com/DNSGeek/filebrowser/v4@latest`), and it receives security fixes.
 
 File Browser provides a file managing interface within a specified directory and it can be used to upload, delete, preview and edit your files. It is a **create-your-own-cloud**-kind of software where you can just install it on your server, direct it to a path and access your files through a nice web interface.
 

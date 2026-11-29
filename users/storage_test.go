@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	fberrors "github.com/DNSGeek/filebrowser/v3/errors"
+	fberrors "github.com/DNSGeek/filebrowser/v4/errors"
 )
 
 // Interface is implemented by storage

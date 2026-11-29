@@ -7,8 +7,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/DNSGeek/filebrowser/v3/auth"
-	"github.com/DNSGeek/filebrowser/v3/settings"
+	"github.com/DNSGeek/filebrowser/v4/auth"
+	"github.com/DNSGeek/filebrowser/v4/settings"
 )
 
 func init() {

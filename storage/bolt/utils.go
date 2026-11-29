@@ -5,7 +5,7 @@ import (
 
 	"github.com/asdine/storm/v3"
 
-	fberrors "github.com/DNSGeek/filebrowser/v3/errors"
+	fberrors "github.com/DNSGeek/filebrowser/v4/errors"
 )
 
 func get(db *storm.DB, name string, to interface{}) error {

@@ -15,10 +15,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/DNSGeek/filebrowser/v3/auth"
-	"github.com/DNSGeek/filebrowser/v3/settings"
-	"github.com/DNSGeek/filebrowser/v3/storage"
-	"github.com/DNSGeek/filebrowser/v3/version"
+	"github.com/DNSGeek/filebrowser/v4/auth"
+	"github.com/DNSGeek/filebrowser/v4/settings"
+	"github.com/DNSGeek/filebrowser/v4/storage"
+	"github.com/DNSGeek/filebrowser/v4/version"
 )
 
 func handleWithStaticData(w http.ResponseWriter, _ *http.Request, d *data, fSys fs.FS, file, contentType string) (int, error) {
