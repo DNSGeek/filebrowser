@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [4.0.3](https://github.com/DNSGeek/filebrowser/compare/v4.0.2...v4.0.3) (2026-11-29)
+
+### Bug Fixes
+
+* **module:** change Go module path to github.com/DNSGeek/filebrowser/v4 ([876eb11](https://github.com/DNSGeek/filebrowser/commit/876eb115ccdf9be126a83abc3c7b7289f5fd6542))
+
+### Build
+
+* **go:** require Go 1.27; macOS binaries now need macOS 13 Ventura or later ([bd5f1d7](https://github.com/DNSGeek/filebrowser/commit/bd5f1d7ab32345f3ee5c254dada56822c1c4b722))
+
 ## [4.0.2](https://github.com/DNSGeek/filebrowser/compare/v4.0.1...v4.0.2) (2026-11-22)
 
 ## [4.0.1](https://github.com/DNSGeek/filebrowser/compare/v4.0.0...v4.0.1) (2026-11-15)
