@@ -1,6 +1,6 @@
 > [!NOTE]
 >
-> **This is a maintained fork of the unmaintained [`filebrowser/filebrowser`](https://github.com/filebrowser/filebrowser).** Version 3 changes the Go module path to `github.com/DNSGeek/filebrowser/v3` and receives security fixes.
+> **This is a maintained fork of the unmaintained [`filebrowser/filebrowser`](https://github.com/filebrowser/filebrowser).** Its Go module path is `github.com/DNSGeek/filebrowser/v4` (install with `go install github.com/DNSGeek/filebrowser/v4@latest`), and it receives security fixes.
 
 <p align="center">
   <img src="./branding/banner.png" width="550"/>

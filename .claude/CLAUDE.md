@@ -4,9 +4,9 @@ Guidance for Claude when working in this repository (File Browser, `DNSGeek/file
 
 ## Repo orientation
 
-- Go backend (`github.com/DNSGeek/filebrowser/v3`, ecosystem `go`) + Vue frontend under `frontend/`.
+- Go backend (`github.com/DNSGeek/filebrowser/v4`, ecosystem `go`) + Vue frontend under `frontend/`.
 - This is a maintained fork of the unmaintained upstream `filebrowser/filebrowser` (see `SECURITY.md`). Prefer small, surgical, well-tested changes.
-- Version scheme: `v3.x`. Conventional-commit messages (`fix(scope): …`, `feat: …`, `chore: …`).
+- Version scheme: `v4.x`. Conventional-commit messages (`fix(scope): …`, `feat: …`, `chore: …`).
 - Verify with `go build ./...`, `go vet ./...`, `go test ./...`. Reuse existing test harnesses (e.g. `signToken`, `scopedUserStorage`, `handle`, `customFSUser`, `mockUserStore`).
 
 ---
@@ -127,17 +127,19 @@ jq -Rs '{description: .}' desc.md \
 
 ## 8. Set affected & patched versions
 
-The package is always `{ecosystem: "go", name: "github.com/DNSGeek/filebrowser/v3"}`.
+The package is `{ecosystem: "go", name: "github.com/DNSGeek/filebrowser/v4"}`. Releases v4.0.0 through v4.0.2 were built
+with the module path still set to `github.com/DNSGeek/filebrowser/v3`; for an advisory that affects those versions, ask
+whether to also list the `/v3` package.
 
 - `vulnerable_version_range` — `<= <latest released version>` (the newest tag; find it with
-  `git tag --list 'v2.*' --sort=-version:refname | head -1`).
+  `git tag --list 'v*' --sort=-version:refname | head -1`).
 - `patched_versions` — the **next** release that will actually ship the fix. It doesn't exist just
   because the branch does; it still has to be cut. **When unsure which version that will be, ask.**
 
 Replace the placeholder versions below before sending:
 
 ```bash
-printf '%s' '{"vulnerabilities":[{"package":{"ecosystem":"go","name":"github.com/DNSGeek/filebrowser/v3"},"vulnerable_version_range":"<= <latest>","patched_versions":"<next>","vulnerable_functions":[]}]}' \
+printf '%s' '{"vulnerabilities":[{"package":{"ecosystem":"go","name":"github.com/DNSGeek/filebrowser/v4"},"vulnerable_version_range":"<= <latest>","patched_versions":"<next>","vulnerable_functions":[]}]}' \
   | gh api -X PATCH .../security-advisories/GHSA-xxxx-xxxx-xxxx --input -
 ```
 

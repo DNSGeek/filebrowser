@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/DNSGeek/filebrowser/v3/auth"
+	"github.com/DNSGeek/filebrowser/v4/auth"
 )
 
 func TestRedactAutherMasksReCaptchaSecret(t *testing.T) {

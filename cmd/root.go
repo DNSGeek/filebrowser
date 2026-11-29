@@ -23,14 +23,14 @@ import (
 	"github.com/spf13/viper"
 	lumberjack "gopkg.in/natefinch/lumberjack.v2"
 
-	"github.com/DNSGeek/filebrowser/v3/auth"
-	"github.com/DNSGeek/filebrowser/v3/diskcache"
-	"github.com/DNSGeek/filebrowser/v3/frontend"
-	fbhttp "github.com/DNSGeek/filebrowser/v3/http"
-	"github.com/DNSGeek/filebrowser/v3/img"
-	"github.com/DNSGeek/filebrowser/v3/settings"
-	"github.com/DNSGeek/filebrowser/v3/storage"
-	"github.com/DNSGeek/filebrowser/v3/users"
+	"github.com/DNSGeek/filebrowser/v4/auth"
+	"github.com/DNSGeek/filebrowser/v4/diskcache"
+	"github.com/DNSGeek/filebrowser/v4/frontend"
+	fbhttp "github.com/DNSGeek/filebrowser/v4/http"
+	"github.com/DNSGeek/filebrowser/v4/img"
+	"github.com/DNSGeek/filebrowser/v4/settings"
+	"github.com/DNSGeek/filebrowser/v4/storage"
+	"github.com/DNSGeek/filebrowser/v4/users"
 )
 
 var (

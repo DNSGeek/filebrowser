@@ -5,7 +5,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/DNSGeek/filebrowser/v3/users"
+	"github.com/DNSGeek/filebrowser/v4/users"
 )
 
 func init() {

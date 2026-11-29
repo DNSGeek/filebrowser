@@ -11,10 +11,10 @@ import (
 	"github.com/asdine/storm/v3"
 	"github.com/golang-jwt/jwt/v5"
 
-	fbAuth "github.com/DNSGeek/filebrowser/v3/auth"
-	"github.com/DNSGeek/filebrowser/v3/settings"
-	"github.com/DNSGeek/filebrowser/v3/storage/bolt"
-	"github.com/DNSGeek/filebrowser/v3/users"
+	fbAuth "github.com/DNSGeek/filebrowser/v4/auth"
+	"github.com/DNSGeek/filebrowser/v4/settings"
+	"github.com/DNSGeek/filebrowser/v4/storage/bolt"
+	"github.com/DNSGeek/filebrowser/v4/users"
 )
 
 // Regression for the username-normalization home-directory collision

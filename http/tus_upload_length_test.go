@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/DNSGeek/filebrowser/v3/settings"
-	"github.com/DNSGeek/filebrowser/v3/users"
+	"github.com/DNSGeek/filebrowser/v4/settings"
+	"github.com/DNSGeek/filebrowser/v4/users"
 )
 
 // A TUS PATCH must not write more than the declared Upload-Length. A client that

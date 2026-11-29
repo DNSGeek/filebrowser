@@ -1,11 +1,11 @@
 package storage
 
 import (
-	"github.com/DNSGeek/filebrowser/v3/auth"
-	"github.com/DNSGeek/filebrowser/v3/settings"
-	"github.com/DNSGeek/filebrowser/v3/share"
-	"github.com/DNSGeek/filebrowser/v3/token"
-	"github.com/DNSGeek/filebrowser/v3/users"
+	"github.com/DNSGeek/filebrowser/v4/auth"
+	"github.com/DNSGeek/filebrowser/v4/settings"
+	"github.com/DNSGeek/filebrowser/v4/share"
+	"github.com/DNSGeek/filebrowser/v4/token"
+	"github.com/DNSGeek/filebrowser/v4/users"
 )
 
 // Storage is a storage powered by a Backend which makes the necessary

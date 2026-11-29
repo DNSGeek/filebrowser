@@ -9,8 +9,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/DNSGeek/filebrowser/v3/files"
-	"github.com/DNSGeek/filebrowser/v3/share"
+	"github.com/DNSGeek/filebrowser/v4/files"
+	"github.com/DNSGeek/filebrowser/v4/share"
 	"golang.org/x/crypto/bcrypt"
 )
 

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DNSGeek/filebrowser/v3/rules"
+	"github.com/DNSGeek/filebrowser/v4/rules"
 )
 
 const DefaultUsersHomeBasePath = "/users"

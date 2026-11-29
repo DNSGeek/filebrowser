@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/DNSGeek/filebrowser/v3/search"
+	"github.com/DNSGeek/filebrowser/v4/search"
 )
 
 const searchPingInterval = 5

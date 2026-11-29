@@ -3,7 +3,7 @@ package share
 import (
 	"time"
 
-	fberrors "github.com/DNSGeek/filebrowser/v3/errors"
+	fberrors "github.com/DNSGeek/filebrowser/v4/errors"
 )
 
 // StorageBackend is the interface to implement for a share storage.

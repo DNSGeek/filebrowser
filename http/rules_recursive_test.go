@@ -7,10 +7,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/DNSGeek/filebrowser/v3/diskcache"
-	"github.com/DNSGeek/filebrowser/v3/settings"
-	"github.com/DNSGeek/filebrowser/v3/storage"
-	"github.com/DNSGeek/filebrowser/v3/users"
+	"github.com/DNSGeek/filebrowser/v4/diskcache"
+	"github.com/DNSGeek/filebrowser/v4/settings"
+	"github.com/DNSGeek/filebrowser/v4/storage"
+	"github.com/DNSGeek/filebrowser/v4/users"
 )
 
 // Regression for GHSA-77x8-73f4-5485: copy, rename and delete authorize only

@@ -8,7 +8,7 @@ import (
 
 	"github.com/spf13/afero"
 
-	"github.com/DNSGeek/filebrowser/v3/files"
+	"github.com/DNSGeek/filebrowser/v4/files"
 )
 
 func TestNormalizeSRTLineBreaks(t *testing.T) {

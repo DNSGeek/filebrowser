@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/DNSGeek/filebrowser/v3/settings"
-	"github.com/DNSGeek/filebrowser/v3/users"
+	"github.com/DNSGeek/filebrowser/v4/settings"
+	"github.com/DNSGeek/filebrowser/v4/users"
 )
 
 // The ?checksum= branch reads the whole file to compute a digest, so it must be
