@@ -1,0 +1,18 @@
+# pnpm settings. pnpm 11 no longer reads the "pnpm" field in package.json.
+
+# Security overrides for transitive dependencies.
+overrides:
+  "@xmldom/xmldom@<0.8.15": "^0.8.15"
+  "rollup@<4.59.0": "^4.59.0"
+  "esbuild@>=0.27.3 <0.28.1": "^0.28.1"
+  "minimatch@<11.0.1": "^11.0.1"
+
+# Dependency install scripts. None are needed for the build:
+# - core-js, es5-ext: funding/donation messages only
+# - esbuild: binary check; Vite 8 bundles with rolldown, not esbuild
+# - vue-reader: "npx only-allow pnpm" guard
+allowBuilds:
+  core-js: false
+  es5-ext: false
+  esbuild: false
+  vue-reader: false

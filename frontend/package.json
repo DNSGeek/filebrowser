@@ -75,13 +75,5 @@
     "vitest": "^5.1.2",
     "vue-tsc": "^3.4.2"
   },
-  "pnpm": {
-    "overrides": {
-      "@xmldom/xmldom@<0.8.15": "^0.8.15",
-      "rollup@<4.59.0": "^4.59.0",
-      "esbuild@>=0.27.3 <0.28.1": "^0.28.1",
-      "minimatch@<11.0.1": "^11.0.1"
-    }
-  },
-  "packageManager": "pnpm@10.33.4+sha512.1c67b3b359b2d408119ba1ed289f34b8fc3c6873412bec6fd264fbdc82489e510fcbecb9ce9d22dae7f3b76269d8441046014bdca53b9979cd7a561ad631b800"
+  "packageManager": "pnpm@11.29.1+sha512.c13adfdbf6ba9addb9714ca4dc9538819d49c16ed3f142ff1d509c259df825378f6884aa6c673b0c67ded5d08e7ca5e052393a4d638f72ef3981472989836c73"
 }
