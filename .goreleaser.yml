@@ -47,141 +47,51 @@ archives:
       - goos: windows
         formats: ["zip"]
 
-dockers:
-  # Alpine docker images
-  - dockerfile: Dockerfile
-    use: buildx
-    build_flag_templates:
+# Multi-platform images. Each entry is one buildx build for all of its
+# platforms, pushed as a single multi-arch image per tag. GoReleaser puts each
+# binary at $TARGETPLATFORM/filebrowser in the build context, which the
+# Dockerfiles copy from. (Per-arch tags such as :v4-amd64 were published by the
+# old dockers/docker_manifests setup up to v4.0.6 and are no longer updated.)
+dockers_v2:
+  # Alpine/BusyBox images
+  - id: alpine
+    dockerfile: Dockerfile
+    images:
+      - "ghcr.io/dnsgeek/filebrowser"
+    tags:
+      - "{{ .Tag }}"
+      - "v{{ .Major }}"
+      - "latest"
+    platforms:
+      - linux/amd64
+      - linux/arm64
+      - linux/arm/v6
+      - linux/arm/v7
+    labels: &oci_labels
+      "org.opencontainers.image.created": "{{ .Date }}"
+      "org.opencontainers.image.name": "{{ .ProjectName }}"
+      "org.opencontainers.image.revision": "{{ .FullCommit }}"
+      "org.opencontainers.image.version": "{{ .Version }}"
+      "org.opencontainers.image.source": "{{ .GitURL }}"
+    flags:
       - "--pull"
-      - "--label=org.opencontainers.image.created={{.Date}}"
-      - "--label=org.opencontainers.image.name={{.ProjectName}}"
-      - "--label=org.opencontainers.image.revision={{.FullCommit}}"
-      - "--label=org.opencontainers.image.version={{.Version}}"
-      - "--label=org.opencontainers.image.source={{.GitURL}}"
-      - "--platform=linux/amd64"
-    goos: linux
-    goarch: amd64
-    image_templates:
-      - "ghcr.io/dnsgeek/filebrowser:{{ .Tag }}-amd64"
-      - "ghcr.io/dnsgeek/filebrowser:v{{ .Major }}-amd64"
-    extra_files:
-      - docker
-  - dockerfile: Dockerfile
-    use: buildx
-    build_flag_templates:
-      - "--pull"
-      - "--label=org.opencontainers.image.created={{.Date}}"
-      - "--label=org.opencontainers.image.name={{.ProjectName}}"
-      - "--label=org.opencontainers.image.revision={{.FullCommit}}"
-      - "--label=org.opencontainers.image.version={{.Version}}"
-      - "--label=org.opencontainers.image.source={{.GitURL}}"
-      - "--platform=linux/arm64"
-    goos: linux
-    goarch: arm64
-    image_templates:
-      - "ghcr.io/dnsgeek/filebrowser:{{ .Tag }}-arm64"
-      - "ghcr.io/dnsgeek/filebrowser:v{{ .Major }}-arm64"
-    extra_files:
-      - docker
-  - dockerfile: Dockerfile
-    use: buildx
-    build_flag_templates:
-      - "--pull"
-      - "--label=org.opencontainers.image.created={{.Date}}"
-      - "--label=org.opencontainers.image.name={{.ProjectName}}"
-      - "--label=org.opencontainers.image.revision={{.FullCommit}}"
-      - "--label=org.opencontainers.image.version={{.Version}}"
-      - "--label=org.opencontainers.image.source={{.GitURL}}"
-      - "--platform=linux/arm/v6"
-    goos: linux
-    goarch: arm
-    goarm: "6"
-    image_templates:
-      - "ghcr.io/dnsgeek/filebrowser:{{ .Tag }}-armv6"
-      - "ghcr.io/dnsgeek/filebrowser:v{{ .Major }}-armv6"
-    extra_files:
-      - docker
-  - dockerfile: Dockerfile
-    use: buildx
-    build_flag_templates:
-      - "--pull"
-      - "--label=org.opencontainers.image.created={{.Date}}"
-      - "--label=org.opencontainers.image.name={{.ProjectName}}"
-      - "--label=org.opencontainers.image.revision={{.FullCommit}}"
-      - "--label=org.opencontainers.image.version={{.Version}}"
-      - "--label=org.opencontainers.image.source={{.GitURL}}"
-      - "--platform=linux/arm/v7"
-    goos: linux
-    goarch: arm
-    goarm: "7"
-    image_templates:
-      - "ghcr.io/dnsgeek/filebrowser:{{ .Tag }}-armv7"
-      - "ghcr.io/dnsgeek/filebrowser:v{{ .Major }}-armv7"
     extra_files:
       - docker
 
-  ## s6-overlay docker images
-  - dockerfile: Dockerfile.s6
-    use: buildx
-    build_flag_templates:
+  # s6-overlay images (linuxserver base image: amd64 and arm64 only)
+  - id: s6
+    dockerfile: Dockerfile.s6
+    images:
+      - "ghcr.io/dnsgeek/filebrowser"
+    tags:
+      - "{{ .Tag }}-s6"
+      - "v{{ .Major }}-s6"
+      - "s6"
+    platforms:
+      - linux/amd64
+      - linux/arm64
+    labels: *oci_labels
+    flags:
       - "--pull"
-      - "--label=org.opencontainers.image.created={{.Date}}"
-      - "--label=org.opencontainers.image.name={{.ProjectName}}"
-      - "--label=org.opencontainers.image.revision={{.FullCommit}}"
-      - "--label=org.opencontainers.image.version={{.Version}}"
-      - "--label=org.opencontainers.image.source={{.GitURL}}"
-      - "--platform=linux/amd64"
-    goos: linux
-    goarch: amd64
-    image_templates:
-      - "ghcr.io/dnsgeek/filebrowser:{{ .Tag }}-amd64-s6"
-      - "ghcr.io/dnsgeek/filebrowser:v{{ .Major }}-amd64-s6"
     extra_files:
       - docker
-  - dockerfile: Dockerfile.s6
-    use: buildx
-    build_flag_templates:
-      - "--pull"
-      - "--label=org.opencontainers.image.created={{.Date}}"
-      - "--label=org.opencontainers.image.name={{.ProjectName}}"
-      - "--label=org.opencontainers.image.revision={{.FullCommit}}"
-      - "--label=org.opencontainers.image.version={{.Version}}"
-      - "--label=org.opencontainers.image.source={{.GitURL}}"
-      - "--platform=linux/arm64"
-    goos: linux
-    goarch: arm64
-    image_templates:
-      - "ghcr.io/dnsgeek/filebrowser:{{ .Tag }}-arm64-s6"
-      - "ghcr.io/dnsgeek/filebrowser:v{{ .Major }}-arm64-s6"
-    extra_files:
-      - docker
-
-docker_manifests:
-  - name_template: "ghcr.io/dnsgeek/filebrowser:latest"
-    image_templates:
-      - "ghcr.io/dnsgeek/filebrowser:{{ .Tag }}-amd64"
-      - "ghcr.io/dnsgeek/filebrowser:{{ .Tag }}-arm64"
-      - "ghcr.io/dnsgeek/filebrowser:{{ .Tag }}-armv7"
-  - name_template: "ghcr.io/dnsgeek/filebrowser:{{ .Tag }}"
-    image_templates:
-      - "ghcr.io/dnsgeek/filebrowser:{{ .Tag }}-amd64"
-      - "ghcr.io/dnsgeek/filebrowser:{{ .Tag }}-arm64"
-      - "ghcr.io/dnsgeek/filebrowser:{{ .Tag }}-armv7"
-  - name_template: "ghcr.io/dnsgeek/filebrowser:v{{ .Major }}"
-    image_templates:
-      - "ghcr.io/dnsgeek/filebrowser:v{{ .Major }}-amd64"
-      - "ghcr.io/dnsgeek/filebrowser:v{{ .Major }}-arm64"
-      - "ghcr.io/dnsgeek/filebrowser:v{{ .Major }}-armv7"
-  ## s6 image manifests
-  - name_template: "ghcr.io/dnsgeek/filebrowser:s6"
-    image_templates:
-      - "ghcr.io/dnsgeek/filebrowser:{{ .Tag }}-amd64-s6"
-      - "ghcr.io/dnsgeek/filebrowser:{{ .Tag }}-arm64-s6"
-  - name_template: "ghcr.io/dnsgeek/filebrowser:{{ .Tag }}-s6"
-    image_templates:
-      - "ghcr.io/dnsgeek/filebrowser:{{ .Tag }}-amd64-s6"
-      - "ghcr.io/dnsgeek/filebrowser:{{ .Tag }}-arm64-s6"
-  - name_template: "ghcr.io/dnsgeek/filebrowser:v{{ .Major }}-s6"
-    image_templates:
-      - "ghcr.io/dnsgeek/filebrowser:v{{ .Major }}-amd64-s6"
-      - "ghcr.io/dnsgeek/filebrowser:v{{ .Major }}-arm64-s6"
