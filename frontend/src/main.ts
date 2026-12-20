@@ -9,7 +9,7 @@ import type {
 } from "vue-toastification/dist/types/types";
 import createPinia from "@/stores";
 import router from "@/router";
-import i18n, { isRtl } from "@/i18n";
+import i18n, { isRtl, localeReady } from "@/i18n";
 import App from "@/App.vue";
 import CustomToast from "@/components/CustomToast.vue";
 
@@ -103,4 +103,9 @@ app.provide("$showError", (error: Error | string, displayReport = true) => {
   );
 });
 
-router.isReady().then(() => app.mount("#app"));
+// wait for the router (which may set the user's locale) and that locale's
+// messages, so the first render is already in the right language
+router
+  .isReady()
+  .then(localeReady)
+  .then(() => app.mount("#app"));
