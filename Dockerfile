@@ -17,8 +17,12 @@ ENV GID=1000
 RUN addgroup -g $GID user && \
     adduser -D -u $UID -G user user
 
+# Set by buildx; GoReleaser (dockers_v2) puts each binary at
+# $TARGETPLATFORM/filebrowser in the build context
+ARG TARGETPLATFORM
+
 # Copy binary, scripts, and configurations into image with proper ownership
-COPY --chown=user:user filebrowser /bin/filebrowser
+COPY --chown=user:user $TARGETPLATFORM/filebrowser /bin/filebrowser
 COPY --chown=user:user docker/common/ /
 COPY --chown=user:user docker/alpine/ /
 COPY --chown=user:user --from=fetcher /sbin/tini-static /bin/tini

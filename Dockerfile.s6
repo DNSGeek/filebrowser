@@ -7,8 +7,12 @@ RUN apk update && \
 RUN mkdir -p /config /database /srv && \
   chown -R abc:abc /config /database /srv
 
+# Set by buildx; GoReleaser (dockers_v2) puts each binary at
+# $TARGETPLATFORM/filebrowser in the build context
+ARG TARGETPLATFORM
+
 # Copy files and set permissions
-COPY filebrowser /bin/filebrowser
+COPY $TARGETPLATFORM/filebrowser /bin/filebrowser
 COPY docker/common/ /
 COPY docker/s6/ /
 
