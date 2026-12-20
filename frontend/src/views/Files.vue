@@ -23,6 +23,7 @@
 </template>
 
 <script setup lang="ts">
+import { withAce } from "@/utils/ace";
 import {
   computed,
   defineAsyncComponent,
@@ -46,7 +47,9 @@ import FileListing from "@/views/files/FileListing.vue";
 import { StatusError } from "@/api/utils";
 import { name } from "../utils/constants";
 
-const Editor = defineAsyncComponent(() => import("@/views/files/Editor.vue"));
+const Editor = defineAsyncComponent(() =>
+  withAce(() => import("@/views/files/Editor.vue"))
+);
 const Preview = defineAsyncComponent(() => import("@/views/files/Preview.vue"));
 
 const layoutStore = useLayoutStore();

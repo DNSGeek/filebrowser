@@ -105,12 +105,17 @@
 import { useAuthStore } from "@/stores/auth";
 import { useLayoutStore } from "@/stores/layout";
 import { users as api } from "@/api";
-import AceEditorTheme from "@/components/settings/AceEditorTheme.vue";
 import Languages from "@/components/settings/Languages.vue";
-import { computed, inject, onMounted, ref } from "vue";
+import { computed, defineAsyncComponent, inject, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { authMethod, noAuth } from "@/utils/constants";
 import { logout } from "@/utils/auth";
+import { withAce } from "@/utils/ace";
+
+// needs ace (~430 kB) for its theme list, so load it only when shown
+const AceEditorTheme = defineAsyncComponent(() =>
+  withAce(() => import("@/components/settings/AceEditorTheme.vue"))
+);
 
 const layoutStore = useLayoutStore();
 const authStore = useAuthStore();
