@@ -34,9 +34,18 @@ import("dayjs/locale/vi");
 import("dayjs/locale/zh-cn");
 import("dayjs/locale/zh-tw");
 
-// All i18n resources specified in the plugin `include` option can be loaded
-// at once using the import syntax
-import messages from "@intlify/unplugin-vue-i18n/messages";
+// English is bundled because it is the fallback locale. Every other locale is
+// split into its own chunk and loaded on demand by setLocale(). The
+// unplugin-vue-i18n `include` option still precompiles these JSON files.
+import en from "./en.json";
+
+// other locales may lag behind en.json; missing keys fall back to English
+type LocaleMessages = typeof en;
+
+const localeLoaders = import.meta.glob<{ default: LocaleMessages }>([
+  "./*.json",
+  "!./en.json",
+]);
 
 export function detectLocale() {
   // locale is an RFC 5646 language tag
@@ -164,9 +173,11 @@ export function detectLocale() {
 export const rtlLanguages = ["he", "ar"];
 
 export const i18n = createI18n({
-  locale: detectLocale(),
+  // starts in English; main.ts waits for the detected or user locale before
+  // mounting, so the UI does not flash English first
+  locale: "en",
   fallbackLocale: "en",
-  messages,
+  messages: { en } as Record<string, LocaleMessages>,
   // expose i18n.global for outside components
   legacy: true,
 });
@@ -177,13 +188,43 @@ export const isRtl = (locale?: string) => {
   return rtlLanguages.includes(locale || i18n.global.locale.value);
 };
 
-export function setLocale(locale: string) {
-  dayjs.locale(locale);
-  // according to doc u only need .value if legacy: false but they lied
-  // https://vue-i18n.intlify.dev/guide/essentials/scope.html#local-scope-1
-  // @ts-expect-error incorrect type when legacy
-  i18n.global.locale.value = locale;
+async function loadLocaleMessages(locale: string) {
+  if (i18n.global.availableLocales.includes(locale)) return;
+  const loader = localeLoaders[`./${locale}.json`];
+  // unknown locale: leave it to fallbackLocale, as before
+  if (!loader) return;
+  const messages = await loader();
+  i18n.global.setLocaleMessage(locale, messages.default);
 }
+
+let pendingLocale: Promise<void> = Promise.resolve();
+let requestedLocale = "";
+
+export function setLocale(locale: string): Promise<void> {
+  requestedLocale = locale;
+  pendingLocale = loadLocaleMessages(locale)
+    .catch((e) => {
+      // e.g. a chunk that failed to download; keep the fallback locale
+      console.error(`Failed to load locale "${locale}"`, e);
+    })
+    .then(() => {
+      // a later setLocale() call won the race; let it apply its own locale
+      if (locale !== requestedLocale) return;
+      dayjs.locale(locale);
+      // according to doc u only need .value if legacy: false but they lied
+      // https://vue-i18n.intlify.dev/guide/essentials/scope.html#local-scope-1
+      // @ts-expect-error incorrect type when legacy
+      i18n.global.locale.value = locale;
+    });
+  return pendingLocale;
+}
+
+// Resolves once the most recent setLocale() call has been applied.
+export function localeReady(): Promise<void> {
+  return pendingLocale;
+}
+
+setLocale(detectLocale());
 
 export function setHtmlLocale(locale: string) {
   const html = document.documentElement;

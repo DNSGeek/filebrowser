@@ -57,10 +57,9 @@ export default defineConfig(({ command }) => {
               // this avoids having small files for each locale
               if (id.includes("dayjs/")) {
                 return "dayjs";
-                // bundle i18n in a separate chunk
-              } else if (id.includes("i18n/")) {
-                return "i18n";
               }
+              // i18n locales are not grouped: each one is its own chunk,
+              // loaded on demand by setLocale() in src/i18n/index.ts
             },
           },
         },
