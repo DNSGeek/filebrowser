@@ -15,7 +15,6 @@
 </template>
 <script setup lang="ts">
 import { throttle } from "lodash-es";
-import UTIF from "utif";
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 
 interface IProps {
@@ -112,13 +111,16 @@ const decodeUTIF = () => {
     document.location.pathname.split(".")?.pop()?.toLowerCase() ?? "";
 
   if (sufs.indexOf(suff) == -1) return false;
-  const xhr = new XMLHttpRequest();
-  UTIF._xhrs.push(xhr);
-  UTIF._imgs.push(imgex.value);
-  xhr.open("GET", props.src);
-  xhr.responseType = "arraybuffer";
-  xhr.onload = UTIF._imgLoaded;
-  xhr.send();
+  // the decoder (~40 kB) is only needed for these formats
+  import("utif").then(({ default: UTIF }) => {
+    const xhr = new XMLHttpRequest();
+    UTIF._xhrs.push(xhr);
+    UTIF._imgs.push(imgex.value);
+    xhr.open("GET", props.src);
+    xhr.responseType = "arraybuffer";
+    xhr.onload = UTIF._imgLoaded;
+    xhr.send();
+  });
   return true;
 };
 

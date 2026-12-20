@@ -192,14 +192,31 @@ import { throttle } from "lodash-es";
 import HeaderBar from "@/components/header/HeaderBar.vue";
 import Action from "@/components/header/Action.vue";
 import ExtendedImage from "@/components/files/ExtendedImage.vue";
-import VideoPlayer from "@/components/files/VideoPlayer.vue";
-import CsvViewer from "@/components/files/CsvViewer.vue";
-import { VueReader } from "vue-reader";
-import { computed, inject, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import {
+  computed,
+  defineAsyncComponent,
+  inject,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  watch,
+} from "vue";
 import { useRoute, useRouter } from "vue-router";
 import type { Rendition } from "epubjs";
 import { getTheme } from "@/utils/theme";
 import { useI18n } from "vue-i18n";
+
+// Viewers for specific file types load only when such a file is opened:
+// video.js alone is ~520 kB and the epub reader ~290 kB.
+const VideoPlayer = defineAsyncComponent(
+  () => import("@/components/files/VideoPlayer.vue")
+);
+const CsvViewer = defineAsyncComponent(
+  () => import("@/components/files/CsvViewer.vue")
+);
+const VueReader = defineAsyncComponent(() =>
+  import("vue-reader").then((m) => m.VueReader)
+);
 
 // CSV file size limit for preview (5MB)
 // Prevents browser memory issues with large files
