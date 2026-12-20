@@ -23,6 +23,7 @@ export default {
       el: "Ελληνικά",
       en: "English",
       es: "Español",
+      fa: "فارسی",
       fr: "Français",
       he: "עברית",
       hr: "Hrvatski",
