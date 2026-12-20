@@ -47,19 +47,24 @@ export default defineConfig(({ command }) => {
       resolve,
       base: "",
       build: {
-        rollupOptions: {
+        // The only chunks above Vite's default 500 kB are VideoPlayer (video.js
+        // alone is ~520 kB, loaded only when a video is opened) and the legacy
+        // build's transpiled entry (~550 kB). The modern entry is ~480 kB.
+        // Keep this close to those so a real regression still warns.
+        chunkSizeWarningLimit: 720,
+        rolldownOptions: {
           input: {
             index: path.resolve(import.meta.dirname, "./public/index.html"),
           },
           output: {
-            manualChunks: (id) => {
-              // bundle dayjs files in a single chunk
-              // this avoids having small files for each locale
-              if (id.includes("dayjs/")) {
-                return "dayjs";
-              }
-              // i18n locales are not grouped: each one is its own chunk,
-              // loaded on demand by setLocale() in src/i18n/index.ts
+            codeSplitting: {
+              groups: [
+                // bundle dayjs files in a single chunk
+                // this avoids having small files for each locale
+                { name: "dayjs", test: /dayjs\// },
+                // i18n locales are not grouped: each one is its own chunk,
+                // loaded on demand by setLocale() in src/i18n/index.ts
+              ],
             },
           },
         },

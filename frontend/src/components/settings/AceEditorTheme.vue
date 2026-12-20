@@ -12,6 +12,7 @@
 
 <script setup lang="ts">
 import { type SelectHTMLAttributes } from "vue";
+// loaded through withAce() (see utils/ace.ts): the theme list needs the global ace
 import { themes } from "ace-builds/src-noconflict/ext-themelist";
 
 defineProps<{
