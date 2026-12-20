@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [4.0.7](https://github.com/DNSGeek/filebrowser/compare/v4.0.6...v4.0.7) (2026-12-20)
+
+### Bug Fixes
+
+* **i18n:** detect sv-se, nl-be, ca and fa; fix Norwegian and Persian dates ([f1f0ee5](https://github.com/DNSGeek/filebrowser/commit/f1f0ee5284e7e93e455d800bb4a0d47f3c273f0a))
+
+### Performance improvements
+
+* **frontend:** keep ace and the markdown renderer out of the startup bundle ([3bec8f4](https://github.com/DNSGeek/filebrowser/commit/3bec8f462363e2e6d266ddb265096fd416e1a16d))
+* **frontend:** load file viewers only for their file types ([d719664](https://github.com/DNSGeek/filebrowser/commit/d719664e169ee2f1075fedbe453090cf1ef8d0e1))
+* **i18n:** load locale messages on demand ([90f069a](https://github.com/DNSGeek/filebrowser/commit/90f069a53df1688cea3b3f2572eb258fd0d99ad9))
+
+### Build
+
+* **frontend:** move to pnpm 11 and pnpm-workspace.yaml settings ([ba34659](https://github.com/DNSGeek/filebrowser/commit/ba34659810be4b861b75e4b3c9d445b771f18cfc))
+* **frontend:** move to rolldownOptions and codeSplitting ([25e0061](https://github.com/DNSGeek/filebrowser/commit/25e0061b7d6c6151a70883f2b8e38fc3a9842590))
+* **frontend:** use import.meta.dirname in vite config ([ef97826](https://github.com/DNSGeek/filebrowser/commit/ef97826651f02bc79f7167831a5e66176a5c35c7))
+* **release:** migrate docker images to dockers_v2 ([b0ad913](https://github.com/DNSGeek/filebrowser/commit/b0ad913b7843f97c75100d6a3b90f2f2d1265383))
+
 ## [4.0.6](https://github.com/DNSGeek/filebrowser/compare/v4.0.5...v4.0.6) (2026-12-20)
 
 ## [4.0.5](https://github.com/DNSGeek/filebrowser/compare/v4.0.4...v4.0.5) (2026-12-13)
