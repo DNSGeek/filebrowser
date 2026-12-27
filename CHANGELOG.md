@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [4.0.8](https://github.com/DNSGeek/filebrowser/compare/v4.0.7...v4.0.8) (2026-12-27)
+
 ## [4.0.7](https://github.com/DNSGeek/filebrowser/compare/v4.0.6...v4.0.7) (2026-12-20)
 
 ### Bug Fixes
