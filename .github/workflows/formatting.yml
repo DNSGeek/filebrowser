@@ -53,9 +53,10 @@ jobs:
       - name: Find shell scripts
         id: find_shell
         run: |
-          # .sh files plus files with a shell shebang (space-safe via NUL separation)
+          # .sh files plus files with a shell shebang (space-safe via NUL separation).
+          # docker/alpine/JSON.sh is vendored and must stay identical to upstream.
           {
-            find . -type f -name "*.sh" -not -path "./.git/*" -print0
+            find . -type f -name "*.sh" -not -path "./.git/*" -not -path "./docker/alpine/JSON.sh" -print0
             find . -type f -not -name "*.sh" -not -path "./.git/*" \
               -exec sh -c 'head -n1 "$1" 2>/dev/null | grep -qE "^#!.*\bsh\b"' _ {} \; -print0
           } | sort -zu | tr '\0' '\n' > /tmp/shell_files.txt

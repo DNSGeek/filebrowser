@@ -1,10 +1,9 @@
 ## Multistage build: First stage fetches dependencies
 FROM alpine:3.25 AS fetcher
 
-# install and copy ca-certificates, mailcap, and tini-static; download JSON.sh
+# install ca-certificates, mailcap, and tini-static
 RUN apk update && \
-    apk --no-cache add ca-certificates mailcap tini-static && \
-    wget -O /JSON.sh https://raw.githubusercontent.com/dominictarr/JSON.sh/0d5e5c77365f63809bf6e77ef44a1f34b0e05840/JSON.sh
+    apk --no-cache add ca-certificates mailcap tini-static
 
 ## Second stage: Use lightweight BusyBox image for final runtime environment
 FROM busybox:1.38.0-musl
@@ -24,9 +23,11 @@ ARG TARGETPLATFORM
 # Copy binary, scripts, and configurations into image with proper ownership
 COPY --chown=user:user $TARGETPLATFORM/filebrowser /bin/filebrowser
 COPY --chown=user:user docker/common/ /
+# docker/alpine/JSON.sh (used by healthcheck.sh) is an unmodified copy of
+# https://github.com/dominictarr/JSON.sh at commit
+# 0d5e5c77365f63809bf6e77ef44a1f34b0e05840 (MIT or Apache-2.0)
 COPY --chown=user:user docker/alpine/ /
 COPY --chown=user:user --from=fetcher /sbin/tini-static /bin/tini
-COPY --from=fetcher /JSON.sh /JSON.sh
 COPY --from=fetcher /etc/ca-certificates.conf /etc/ca-certificates.conf
 COPY --from=fetcher /etc/ca-certificates /etc/ca-certificates
 COPY --from=fetcher /etc/mime.types /etc/mime.types
