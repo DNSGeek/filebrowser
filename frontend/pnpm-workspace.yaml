@@ -5,7 +5,7 @@ overrides:
   "@xmldom/xmldom@<0.8.15": "^0.8.15"
   "rollup@<4.59.0": "^4.59.0"
   "esbuild@>=0.27.3 <0.28.1": "^0.28.1"
-  "minimatch@<11.0.1": "^11.0.1"
+  "minimatch@<11.0.25": "^11.0.25"
 
 # Dependency install scripts. None are needed for the build:
 # - core-js, es5-ext: funding/donation messages only
