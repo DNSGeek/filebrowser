@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [4.0.9](https://github.com/DNSGeek/filebrowser/compare/v4.0.8...v4.0.9) (2027-01-01)
+
+### Bug Fixes
+
+* **deps:** bump minimatch to patch a glob compile DoS ([f5333a7](https://github.com/DNSGeek/filebrowser/commit/f5333a7a7bd96bf8b2413faf603966df7fdc8eb5))
+
+### Build
+
+* **docker:** vendor JSON.sh instead of downloading it at build time ([b7b848c](https://github.com/DNSGeek/filebrowser/commit/b7b848c7c4b7f494aeaed5928ff57789c29f80a7))
+
 ## [4.0.8](https://github.com/DNSGeek/filebrowser/compare/v4.0.7...v4.0.8) (2026-12-27)
 
 ## [4.0.7](https://github.com/DNSGeek/filebrowser/compare/v4.0.6...v4.0.7) (2026-12-20)
